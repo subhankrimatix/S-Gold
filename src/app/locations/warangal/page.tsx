@@ -1,0 +1,14 @@
+"use client";
+
+import React from "react";
+import { SiteShell } from "@/components/SiteShell";
+import { CityLocationView } from "@/components/CityLocationView";
+import { REGIONAL_CITIES } from "@/data/sgoldContent";
+
+export default function WarangalPage() {
+  return (
+    <SiteShell>
+      <CityLocationView cityInfo={REGIONAL_CITIES.warangal} />
+    </SiteShell>
+  );
+}
