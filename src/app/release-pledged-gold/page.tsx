@@ -72,12 +72,12 @@ function ReleaseGoldContent() {
       </PageHeroBanner>
 
       {/* 4 Step Release Workflow */}
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
             {RELEASE_STEPS.map((step, idx) => (
               <Reveal key={step.num} delay={idx * 0.07}>
-                <div className="h-full rounded-3xl border border-hairline bg-surface p-7 transition hover:-translate-y-1 hover:border-accent/50">
+                <div className="h-full rounded-3xl border border-hairline bg-surface p-6 transition hover:-translate-y-1 hover:border-accent/50 sm:p-7">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent font-mono text-xs font-bold text-accent-fg">
                     {step.num}
                   </span>
@@ -155,7 +155,7 @@ function ReleaseGoldContent() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-canvas py-20">
+      <section className="bg-canvas py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <h2 className="font-serif text-3xl font-semibold text-ink">
             Pledged Gold FAQ
@@ -171,9 +171,9 @@ function ReleaseGoldContent() {
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-4 text-left sm:p-6"
                   >
-                    <span className="font-serif text-xl font-semibold text-ink">
+                    <span className="font-serif text-lg font-semibold text-ink sm:text-xl">
                       {item.q}
                     </span>
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline">
@@ -192,7 +192,7 @@ function ReleaseGoldContent() {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <p className="border-t border-hairline px-6 pt-4 pb-6 text-sm leading-relaxed text-ink-soft">
+                        <p className="border-t border-hairline px-4 pt-3 pb-5 text-sm leading-relaxed text-ink-soft sm:px-6 sm:pt-4 sm:pb-6">
                           {item.a}
                         </p>
                       </motion.div>

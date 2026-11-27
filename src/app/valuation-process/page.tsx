@@ -18,9 +18,9 @@ function ValuationContent() {
       />
 
       {/* 3 Pillars */}
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
             {[
               {
                 title: "Scientific Testing",
@@ -36,7 +36,7 @@ function ValuationContent() {
               },
             ].map((card, i) => (
               <Reveal key={card.title} delay={i * 0.08}>
-                <div className="h-full rounded-3xl border border-hairline bg-surface p-8">
+                <div className="h-full rounded-3xl border border-hairline bg-surface p-6 sm:p-8">
                   <span className="font-mono text-xs font-semibold text-accent">
                     0{i + 1}
                   </span>
@@ -150,7 +150,7 @@ function ValuationContent() {
             </div>
 
             <Reveal delay={0.12}>
-              <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-hairline bg-surface p-8 sm:flex-row sm:items-center">
+              <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-hairline bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
                 <div className="max-w-2xl">
                   <p className="font-mono text-xs tracking-wider text-accent uppercase">
                     Our Valuation Guarantee
@@ -164,7 +164,7 @@ function ValuationContent() {
                 <button
                   type="button"
                   onClick={() => openQuote("Price Match & Valuation")}
-                  className="btn-shimmer inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover"
+                  className="btn-shimmer inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover sm:w-auto"
                 >
                   <span>Book Free XRF Test</span>
                   <ArrowUpRight className="h-4 w-4" />

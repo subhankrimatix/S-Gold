@@ -61,11 +61,11 @@ export function GoldCalculatorSection({
   return (
     <section
       id="calculator"
-      className="border-y border-hairline bg-canvas-alt py-20 sm:py-28"
+      className="border-y border-hairline bg-canvas-alt py-14 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:pb-8 lg:flex-row lg:items-end">
             <div>
               <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
                 Gold Calculator &amp; Market Trends
@@ -81,10 +81,10 @@ export function GoldCalculatorSection({
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
           {/* Left Calculator Panel */}
           <Reveal delay={0.05} className="lg:col-span-7">
-            <div className="rounded-3xl border border-hairline bg-surface p-6 shadow-sm sm:p-8">
+            <div className="rounded-3xl border border-hairline bg-surface p-5 shadow-sm sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2.5">
                   <Calculator className="h-4 w-4 text-accent" />
@@ -148,7 +148,7 @@ export function GoldCalculatorSection({
                 <p className="font-mono text-xs font-semibold tracking-wider text-ink uppercase">
                   Purity
                 </p>
-                <div className="mt-3 grid grid-cols-5 gap-2">
+                <div className="mt-3 grid grid-cols-3 gap-2 min-[380px]:grid-cols-5">
                   {KARAT_RATES.map((k) => {
                     const active = k.id === karatId;
                     return (
@@ -156,13 +156,13 @@ export function GoldCalculatorSection({
                         key={k.id}
                         type="button"
                         onClick={() => setKaratId(k.id)}
-                        className={`cursor-pointer rounded-2xl border py-3 text-center transition-all ${
+                        className={`cursor-pointer rounded-2xl border py-2.5 text-center transition-all sm:py-3 ${
                           active
                             ? "border-accent bg-accent text-accent-fg shadow-md"
                             : "border-hairline bg-canvas text-ink hover:border-accent/50"
                         }`}
                       >
-                        <span className="block font-serif text-lg font-semibold">
+                        <span className="block font-serif text-base font-semibold sm:text-lg">
                           {k.karat}
                         </span>
                         <span
@@ -179,7 +179,7 @@ export function GoldCalculatorSection({
               </div>
 
               {/* Estimated Output Bar */}
-              <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl bg-surface-dark p-6 text-surface-dark-ink sm:flex-row sm:items-center">
+              <div className="mt-7 flex flex-col justify-between gap-4 rounded-2xl bg-surface-dark p-5 text-surface-dark-ink sm:mt-8 sm:flex-row sm:items-center sm:p-6">
                 <div>
                   <p className="font-mono text-[11px] tracking-[0.16em] text-gold-bright uppercase">
                     Estimated Value ({weight}g · {activeKarat.karat})
@@ -188,7 +188,7 @@ export function GoldCalculatorSection({
                     key={estimatedTotal}
                     initial={{ opacity: 0.7, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mt-1 font-serif text-4xl font-semibold text-white"
+                    className="mt-1 font-serif text-3xl font-semibold text-white sm:text-4xl"
                   >
                     ₹{estimatedTotal.toLocaleString("en-IN")}
                   </motion.p>
@@ -205,7 +205,7 @@ export function GoldCalculatorSection({
                       `Gold Estimate: ${weight}g (${activeKarat.karat}) — ₹${estimatedTotal.toLocaleString("en-IN")}`
                     )
                   }
-                  className="btn-shimmer inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover"
+                  className="btn-shimmer inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover sm:w-auto"
                 >
                   <span>Get Exact Quote</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -216,9 +216,9 @@ export function GoldCalculatorSection({
 
           {/* Right Market Trends Card */}
           <Reveal delay={0.12} className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-hairline bg-surface p-6 shadow-sm sm:p-8">
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-hairline bg-surface p-5 shadow-sm sm:p-8">
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-accent" />
@@ -253,7 +253,7 @@ export function GoldCalculatorSection({
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-baseline justify-between rounded-2xl border border-hairline bg-canvas px-4 py-3">
+                <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-hairline bg-canvas px-4 py-3">
                   <div>
                     <p className="font-mono text-[10px] text-ink-muted uppercase">
                       22K Rate · {activePoint.label}
@@ -274,7 +274,7 @@ export function GoldCalculatorSection({
                 <div className="mt-5">
                   <svg
                     viewBox={`0 0 ${chart.w} ${chart.h}`}
-                    className="h-40 w-full overflow-visible"
+                    className="h-36 w-full overflow-visible sm:h-40"
                     role="img"
                     aria-label="Gold rate trend chart"
                   >
@@ -305,20 +305,29 @@ export function GoldCalculatorSection({
                       transition={{ duration: 0.9, ease: "easeOut" }}
                     />
                     {chart.pts.map((pt, i) => (
-                      <circle
-                        key={pt.label}
-                        cx={pt.x}
-                        cy={pt.y}
-                        r={hoveredIdx === i ? 6 : 3.5}
-                        fill={
-                          hoveredIdx === i ? "var(--gold-bright)" : "var(--accent)"
-                        }
-                        stroke="var(--surface)"
-                        strokeWidth="2"
-                        className="cursor-pointer transition-all"
-                        onMouseEnter={() => setHoveredIdx(i)}
-                        onMouseLeave={() => setHoveredIdx(null)}
-                      />
+                      <g key={pt.label}>
+                        <circle
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={hoveredIdx === i ? 6 : 3.5}
+                          fill={
+                            hoveredIdx === i ? "var(--gold-bright)" : "var(--accent)"
+                          }
+                          stroke="var(--surface)"
+                          strokeWidth="2"
+                          className="transition-all"
+                        />
+                        <circle
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={14}
+                          fill="transparent"
+                          className="cursor-pointer"
+                          onMouseEnter={() => setHoveredIdx(i)}
+                          onMouseLeave={() => setHoveredIdx(null)}
+                          onClick={() => setHoveredIdx(hoveredIdx === i ? null : i)}
+                        />
+                      </g>
                     ))}
                   </svg>
                 </div>

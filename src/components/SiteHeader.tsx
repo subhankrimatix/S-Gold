@@ -76,20 +76,20 @@ export function SiteHeader({ onOpenQuote }: SiteHeaderProps) {
           className="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-accent via-gold-bright to-accent"
         />
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8">
           {/* Approved Vector Logo */}
-          <Link href="/" className="group flex shrink-0 items-center gap-3">
+          <Link href="/" className="group flex shrink-0 items-center gap-2.5 sm:gap-3">
             <ApprovedLogo
               variant={isDark ? "mono-white" : "colour"}
               tagline="none"
               markOnly
-              className="h-10 w-10 transition-transform duration-300 group-hover:scale-105"
+              className="h-9 w-9 transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10"
             />
             <div className="flex flex-col leading-none">
-              <span className="font-cinzel text-lg font-bold tracking-[0.14em] text-ink">
+              <span className="font-cinzel text-base font-bold tracking-[0.14em] text-ink sm:text-lg">
                 S GOLD
               </span>
-              <span className="mt-1 font-montserrat text-[9px] font-semibold tracking-[0.24em] text-accent uppercase">
+              <span className="mt-1 font-montserrat text-[8px] font-semibold tracking-[0.22em] text-accent uppercase sm:text-[9px] sm:tracking-[0.24em]">
                 Gold Buyers
               </span>
             </div>
@@ -300,6 +300,7 @@ export function SiteHeader({ onOpenQuote }: SiteHeaderProps) {
             <button
               type="button"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
               className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-hairline bg-surface text-ink lg:hidden"
             >
@@ -321,9 +322,9 @@ export function SiteHeader({ onOpenQuote }: SiteHeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -14 }}
             transition={{ duration: 0.24 }}
-            className="fixed inset-x-0 top-[62px] z-40 max-h-[calc(100vh-62px)] overflow-y-auto border-b border-hairline bg-surface px-6 py-6 shadow-2xl lg:hidden"
+            className="fixed inset-x-0 top-[58px] z-40 max-h-[calc(100dvh-58px)] overflow-y-auto border-b border-hairline bg-surface px-5 pt-4 pb-8 shadow-2xl sm:top-[64px] sm:max-h-[calc(100dvh-64px)] sm:px-6 lg:hidden"
           >
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
               {[
                 { label: "Home", href: "/" },
                 { label: "About Us", href: "/about-us" },
@@ -342,7 +343,7 @@ export function SiteHeader({ onOpenQuote }: SiteHeaderProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center justify-between border-b border-hairline py-2.5 text-base font-medium ${
+                  className={`flex items-center justify-between border-b border-hairline py-3 text-[15px] font-medium ${
                     pathname === link.href ? "text-accent" : "text-ink"
                   }`}
                 >
@@ -351,7 +352,7 @@ export function SiteHeader({ onOpenQuote }: SiteHeaderProps) {
                 </Link>
               ))}
 
-              <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="mt-4 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:gap-3">
                 <a
                   href={CONTACT_DETAILS.primaryTel}
                   className="flex items-center justify-center gap-2 rounded-full border border-hairline-strong py-3 text-xs font-semibold text-ink"

@@ -28,11 +28,11 @@ function ContactContent() {
         subtitle="Have questions about selling your gold or releasing pledged gold? Our team of experts is ready to help you with transparent advice and live market rates."
       />
 
-      <section className="bg-canvas py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
+      <section className="bg-canvas py-14 sm:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 sm:gap-10 sm:px-8 lg:grid-cols-12">
           {/* Left Contact Info */}
-          <Reveal className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl border border-hairline bg-surface p-7">
+          <Reveal className="space-y-4 sm:space-y-6 lg:col-span-5">
+            <div className="rounded-3xl border border-hairline bg-surface p-5 sm:p-7">
               <div className="flex items-center gap-2.5 text-accent">
                 <MapPin className="h-4 w-4" />
                 <span className="font-mono text-xs font-semibold uppercase">
@@ -44,7 +44,7 @@ function ContactContent() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-hairline bg-surface p-7">
+            <div className="rounded-3xl border border-hairline bg-surface p-5 sm:p-7">
               <div className="flex items-center gap-2.5 text-accent">
                 <PhoneCall className="h-4 w-4" />
                 <span className="font-mono text-xs font-semibold uppercase">
@@ -59,14 +59,14 @@ function ContactContent() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-hairline bg-surface p-7">
+            <div className="rounded-3xl border border-hairline bg-surface p-5 sm:p-7">
               <div className="flex items-center gap-2.5 text-accent">
                 <Mail className="h-4 w-4" />
                 <span className="font-mono text-xs font-semibold uppercase">
                   Email Support
                 </span>
               </div>
-              <p className="mt-3 font-mono text-sm font-semibold text-ink">
+              <p className="mt-3 font-mono text-sm font-semibold break-all text-ink">
                 {CONTACT_DETAILS.email}
               </p>
               <p className="mt-1 text-xs text-ink-muted">
@@ -77,7 +77,7 @@ function ContactContent() {
 
           {/* Right Callback Form */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-3xl border border-hairline bg-surface p-7 shadow-sm sm:p-10">
+            <div className="rounded-3xl border border-hairline bg-surface p-5 shadow-sm sm:p-10">
               <h2 className="font-serif text-3xl font-semibold text-ink">
                 Request a Call Back
               </h2>

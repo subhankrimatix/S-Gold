@@ -20,8 +20,8 @@ function WhyUsContent() {
       />
 
       {/* Metrics Strip */}
-      <section className="border-b border-hairline bg-surface py-12">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 sm:px-8 lg:grid-cols-4">
+      <section className="border-b border-hairline bg-surface py-10 sm:py-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 sm:gap-6 sm:px-8 lg:grid-cols-4">
           {[
             { num: "10+", label: "Years Experience" },
             { num: "50K+", label: "Happy Customers" },
@@ -29,8 +29,8 @@ function WhyUsContent() {
             { num: "15+", label: "Branches" },
           ].map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.06}>
-              <div className="rounded-2xl border border-hairline bg-canvas p-6 text-center">
-                <p className="font-serif text-4xl font-semibold text-accent">
+              <div className="rounded-2xl border border-hairline bg-canvas p-4 text-center sm:p-6">
+                <p className="font-serif text-3xl font-semibold text-accent sm:text-4xl">
                   {stat.num}
                 </p>
                 <p className="mt-1.5 text-xs font-medium text-ink-muted">
@@ -43,7 +43,7 @@ function WhyUsContent() {
       </section>
 
       {/* Core Benefits + Payout & Security */}
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
@@ -147,18 +147,18 @@ function WhyUsContent() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:mt-14 sm:flex-row sm:flex-wrap sm:gap-4">
             <button
               type="button"
               onClick={() => openQuote("Instant Valuation")}
-              className="btn-shimmer inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-7 py-4 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover"
+              className="btn-shimmer inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover sm:w-auto"
             >
               <span>Get Instant Quote</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
             <Link
               href="/locations"
-              className="inline-flex items-center gap-2 rounded-full border border-hairline-strong px-6 py-4 text-xs font-semibold tracking-wider text-ink uppercase transition hover:border-accent hover:text-accent"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-hairline-strong px-6 py-4 text-xs font-semibold tracking-wider text-ink uppercase transition hover:border-accent hover:text-accent sm:w-auto"
             >
               <span>Find a Branch</span>
               <ArrowRight className="h-4 w-4" />

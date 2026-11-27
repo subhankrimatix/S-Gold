@@ -49,12 +49,12 @@ export default function PrivacyPolicyPage() {
         highlight="Policy"
         subtitle="Your privacy is important to us. This policy explains how S Gold collects, uses, and protects your information."
       />
-      <section className="bg-canvas py-20">
-        <div className="mx-auto max-w-4xl space-y-6 px-5 sm:px-8">
+      <section className="bg-canvas py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl space-y-5 px-5 sm:space-y-6 sm:px-8">
           {PRIVACY_SECTIONS.map((s, idx) => (
             <Reveal key={s.title} delay={idx * 0.03}>
-              <div className="rounded-2xl border border-hairline bg-surface p-7">
-                <h2 className="font-serif text-2xl font-semibold text-ink">
+              <div className="rounded-2xl border border-hairline bg-surface p-5 sm:p-7">
+                <h2 className="font-serif text-xl font-semibold text-ink sm:text-2xl">
                   {s.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">

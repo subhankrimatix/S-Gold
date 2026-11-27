@@ -92,10 +92,10 @@ export function ConciergeDrawer({
             role="dialog"
             aria-modal="true"
             aria-label="Get Instant Quote & Book Visit"
-            className="relative z-10 flex h-full w-full max-w-lg flex-col justify-between overflow-y-auto border-l border-hairline bg-surface p-7 text-ink shadow-2xl sm:p-9"
+            className="relative z-10 flex h-dvh w-full max-w-lg flex-col justify-between overflow-y-auto border-l border-hairline bg-surface p-5 text-ink shadow-2xl sm:p-9"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-hairline pb-5">
+              <div className="flex items-center justify-between gap-3 border-b border-hairline pb-4 sm:pb-5">
                 <div className="flex items-center gap-3">
                   <ApprovedLogo
                     variant={
@@ -103,13 +103,13 @@ export function ConciergeDrawer({
                     }
                     tagline="none"
                     markOnly
-                    className="h-9 w-9"
+                    className="h-9 w-9 shrink-0"
                   />
                   <div>
                     <p className="font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
                       Instant Valuation Desk
                     </p>
-                    <h3 className="font-serif text-2xl font-semibold text-ink">
+                    <h3 className="font-serif text-xl font-semibold text-ink sm:text-2xl">
                       Get Instant Quote
                     </h3>
                   </div>

@@ -19,14 +19,14 @@ function BlogContent() {
         subtitle="Insights, guides, and transparency reports from the gold buying industry."
       />
 
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-3">
             {BLOG_POSTS.map((post, idx) => (
               <Reveal key={post.title} delay={idx * 0.08}>
-                <article className="flex h-full flex-col justify-between rounded-3xl border border-hairline bg-surface p-7 transition hover:-translate-y-1 hover:border-accent/50">
+                <article className="flex h-full flex-col justify-between rounded-3xl border border-hairline bg-surface p-6 transition hover:-translate-y-1 hover:border-accent/50 sm:p-7">
                   <div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="rounded-full bg-accent-soft px-3 py-1 font-mono text-[11px] font-semibold text-accent">
                         {post.category}
                       </span>
@@ -110,24 +110,25 @@ function BlogContent() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              className="relative z-10 w-full max-w-2xl rounded-3xl border border-hairline bg-surface p-7 shadow-2xl sm:p-9"
+              className="relative z-10 max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-hairline bg-surface p-5 shadow-2xl sm:p-9"
             >
-              <div className="flex items-center justify-between border-b border-hairline pb-4">
+              <div className="flex items-center justify-between gap-3 border-b border-hairline pb-4">
                 <div className="flex items-center gap-2 text-accent">
-                  <BookOpen className="h-4 w-4" />
-                  <span className="font-mono text-xs font-semibold uppercase">
+                  <BookOpen className="h-4 w-4 shrink-0" />
+                  <span className="font-mono text-[11px] font-semibold uppercase sm:text-xs">
                     {selectedPost.category} · {selectedPost.date}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedPost(null)}
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-hairline"
+                  aria-label="Close article"
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-hairline"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <h3 className="mt-5 font-serif text-3xl font-semibold text-ink">
+              <h3 className="mt-5 font-serif text-2xl font-semibold text-ink sm:text-3xl">
                 {selectedPost.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">

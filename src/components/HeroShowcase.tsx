@@ -118,6 +118,7 @@ export function HeroShowcase({
   const [timeframe, setTimeframe] = useState<TimeframeKey>("1D");
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
+  const cardRef = useRef<HTMLDivElement | null>(null);
 
   // Smooth interactive 3D pointer tilt for the floating glass card & 3D WebGL scene
   const pointerX = useMotionValue(0);
@@ -127,16 +128,17 @@ export function HeroShowcase({
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    if (!rect.width || !rect.height) return;
+    const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+    const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
     pointerX.set(nx);
     pointerY.set(ny);
     pointerRef.current = { x: nx, y: ny };
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = () => {
     pointerX.set(0);
     pointerY.set(0);
     pointerRef.current = { x: 0, y: 0 };
@@ -176,7 +178,7 @@ export function HeroShowcase({
     hoverIdx !== null ? chart.coords[hoverIdx] : chart.coords[chart.coords.length - 1];
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
+    <section className="relative overflow-hidden pt-24 pb-16 sm:pt-36 sm:pb-28">
       {/* Warm architectural background glow matching UI palette */}
       <div
         aria-hidden="true"
@@ -190,33 +192,33 @@ export function HeroShowcase({
       {/* Subtle corner accent wedge (bottom-left architectural detail) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-28 w-20 origin-bottom-left -skew-x-24 bg-accent opacity-90 sm:h-36 sm:w-28"
+        className="pointer-events-none absolute bottom-0 left-0 h-20 w-14 origin-bottom-left -skew-x-24 bg-accent opacity-90 sm:h-36 sm:w-28"
       />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:gap-12 sm:px-8 lg:grid-cols-12 lg:gap-6">
         {/* Left Editorial Column */}
         <div className="lg:col-span-6">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: LUXURY_EASE }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface/90 px-4 py-1.5 shadow-sm backdrop-blur-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface/90 px-3.5 py-1.5 shadow-sm backdrop-blur-sm sm:gap-2.5 sm:px-4"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            <span className="text-xs font-medium tracking-wide text-ink-soft">
+            <span className="text-[11px] font-medium tracking-wide text-ink-soft sm:text-xs">
               Trusted Gold Buyers in Hyderabad
             </span>
           </motion.div>
 
-          <div className="mt-6 overflow-hidden">
+          <div className="mt-5 overflow-hidden sm:mt-6">
             <motion.h1
               initial={{ opacity: 0, y: 34 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.08, ease: LUXURY_EASE }}
-              className="font-serif text-[2.95rem] leading-[1.04] font-semibold tracking-tight text-ink sm:text-[4.15rem] xl:text-[4.55rem]"
+              className="font-serif text-[2.2rem] leading-[1.07] font-semibold tracking-tight text-ink sm:text-[3.6rem] lg:text-[4.15rem] xl:text-[4.55rem]"
             >
               Sell pledged gold with a{" "}
               <span className="italic text-accent">premium,</span> fast
@@ -228,7 +230,7 @@ export function HeroShowcase({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.18, ease: LUXURY_EASE }}
-            className="mt-6 max-w-lg text-base leading-relaxed text-ink-soft sm:text-[17px]"
+            className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink-soft sm:mt-6 sm:text-[17px]"
           >
             Instant valuation, transparent pricing, and a modern trust-first
             experience built for customers who want clarity and speed.
@@ -238,12 +240,12 @@ export function HeroShowcase({
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.28, ease: LUXURY_EASE }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
           >
             <button
               type="button"
               onClick={() => onOpenQuote("Instant Gold Valuation")}
-              className="btn-shimmer inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-fg shadow-[0_18px_36px_-14px_rgba(104,24,34,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover"
+              className="btn-shimmer inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-fg shadow-[0_18px_36px_-14px_rgba(104,24,34,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover sm:w-auto"
             >
               <span>Get Instant Quote</span>
               <ArrowRight className="h-4 w-4" />
@@ -251,7 +253,7 @@ export function HeroShowcase({
 
             <a
               href="#workflow"
-              className="inline-flex items-center gap-2.5 rounded-full border border-hairline-strong bg-surface/85 px-6 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-hairline-strong bg-surface/85 px-6 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent sm:w-auto"
             >
               <span>See How It Works</span>
               <Play className="h-3.5 w-3.5 text-accent" />
@@ -263,34 +265,40 @@ export function HeroShowcase({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.38, ease: LUXURY_EASE }}
-            className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-hairline pt-7"
+            className="mt-10 grid max-w-lg grid-cols-3 gap-3 border-t border-hairline pt-6 sm:mt-12 sm:gap-6 sm:pt-7"
           >
             <div>
-              <p className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+              <p className="font-serif text-xl font-semibold text-ink sm:text-3xl">
                 10K+
               </p>
-              <p className="mt-1 text-xs text-ink-muted">Customers Served</p>
+              <p className="mt-1 text-[11px] leading-snug text-ink-muted sm:text-xs">
+                Customers Served
+              </p>
             </div>
             <div>
-              <p className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+              <p className="font-serif text-xl font-semibold text-ink sm:text-3xl">
                 15 Min
               </p>
-              <p className="mt-1 text-xs text-ink-muted">Typical Evaluation</p>
+              <p className="mt-1 text-[11px] leading-snug text-ink-muted sm:text-xs">
+                Typical Evaluation
+              </p>
             </div>
             <div>
-              <p className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+              <p className="font-serif text-xl font-semibold text-ink sm:text-3xl">
                 100%
               </p>
-              <p className="mt-1 text-xs text-ink-muted">Transparent Process</p>
+              <p className="mt-1 text-[11px] leading-snug text-ink-muted sm:text-xs">
+                Transparent Process
+              </p>
             </div>
           </motion.div>
         </div>
 
         {/* Right Column: Layered 3D Metallic Gold Ribbon + Translucent Live Chart Card */}
         <div
-          className="relative lg:col-span-6"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
+          className="relative touch-pan-y lg:col-span-6"
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
           style={{ perspective: 1200 }}
         >
           <motion.div
@@ -298,7 +306,7 @@ export function HeroShowcase({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.16, ease: LUXURY_EASE }}
             style={{ rotateX, rotateY }}
-            className="relative mx-auto h-[380px] w-full max-w-[580px] sm:h-[430px]"
+            className="relative mx-auto h-[320px] w-full max-w-[580px] sm:h-[430px]"
           >
             {/* Floating ambient breathing wrapper */}
             <motion.div
@@ -318,28 +326,26 @@ export function HeroShowcase({
 
               {/* LAYER 2 (MIDDLE): Translucent Glass Live Gold Rate Card */}
               <div
-                className="absolute top-[11%] left-[12%] z-10 w-[76%] rounded-[26px] border border-hairline-strong bg-surface/85 p-5 shadow-[0_32px_70px_-24px_rgba(28,22,19,0.28)] backdrop-blur-xl sm:top-[12%] sm:left-[14%] sm:w-[71%] sm:p-7"
-                style={{
-                  transform: "rotate(-4deg)",
-                }}
+                ref={cardRef}
+                className="absolute top-1/2 left-1/2 z-10 w-[74%] -translate-x-1/2 -translate-y-1/2 -rotate-4 rounded-[22px] border border-hairline-strong bg-surface/85 p-4 shadow-[0_32px_70px_-24px_rgba(28,22,19,0.28)] backdrop-blur-xl sm:w-[71%] sm:rounded-[26px] sm:p-7"
               >
                 {/* Header row */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-br from-[#F4D392] via-[#C89242] to-[#8C5B1D] shadow-sm" />
-                    <span className="text-sm font-medium text-ink">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 sm:gap-2.5">
+                    <span className="h-3 w-3 shrink-0 rounded-full bg-gradient-to-br from-[#F4D392] via-[#C89242] to-[#8C5B1D] shadow-sm sm:h-3.5 sm:w-3.5" />
+                    <span className="text-xs font-medium text-ink sm:text-sm">
                       Live Gold Rate
                     </span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                    <TrendingUp className="h-3 w-3" />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 sm:px-2.5 sm:text-xs dark:text-emerald-400">
+                    <TrendingUp className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                     {dataset.delta}
                   </span>
                 </div>
 
                 {/* Live Rate Number */}
-                <div className="mt-3 flex items-baseline gap-2">
+                <div className="mt-2 flex items-baseline gap-1.5 sm:mt-3 sm:gap-2">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={`${timeframe}-${activePoint.val}`}
@@ -347,12 +353,12 @@ export function HeroShowcase({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0.55, y: -4 }}
                       transition={{ duration: 0.2 }}
-                      className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2.65rem]"
+                      className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-[2.65rem]"
                     >
                       ₹{activePoint.val.toLocaleString("en-IN")}
                     </motion.span>
                   </AnimatePresence>
-                  <span className="text-xs font-medium text-ink-muted sm:text-sm">
+                  <span className="text-[11px] font-medium text-ink-muted sm:text-sm">
                     / gram
                   </span>
                   {hoverIdx !== null && (
@@ -363,10 +369,10 @@ export function HeroShowcase({
                 </div>
 
                 {/* Animated Live Area Chart */}
-                <div className="relative mt-3">
+                <div className="relative mt-2 sm:mt-3">
                   <svg
                     viewBox={`0 0 ${chart.w} ${chart.h}`}
-                    className="h-24 w-full overflow-visible sm:h-28"
+                    className="h-18 w-full overflow-visible sm:h-28"
                     role="img"
                     aria-label="Live gold price movement chart"
                   >
@@ -466,6 +472,9 @@ export function HeroShowcase({
                             fill="transparent"
                             className="cursor-pointer"
                             onMouseEnter={() => setHoverIdx(idx)}
+                            onClick={() =>
+                              setHoverIdx(hoverIdx === idx ? null : idx)
+                            }
                           />
                         </g>
                       );
@@ -474,7 +483,7 @@ export function HeroShowcase({
                 </div>
 
                 {/* Timeframe Selector Pills matching 1D / 1W / 1M / 1Y */}
-                <div className="mt-3 flex items-center gap-2">
+                <div className="mt-2.5 flex items-center gap-1.5 sm:mt-3 sm:gap-2">
                   {TIMEFRAMES.map((tf) => {
                     const active = tf === timeframe;
                     return (
@@ -485,7 +494,7 @@ export function HeroShowcase({
                           setTimeframe(tf);
                           setHoverIdx(null);
                         }}
-                        className={`relative z-10 cursor-pointer rounded-full px-3.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                        className={`relative z-10 cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-colors sm:px-3.5 ${
                           active
                             ? "text-accent-fg"
                             : "bg-canvas-alt/70 text-ink-soft hover:text-ink"
@@ -512,6 +521,7 @@ export function HeroShowcase({
               {/* LAYER 3 (THREE.JS WEBGL 3D SCENE): Sculpted 24K Gold Ribbon, Ingot & Coins */}
               <GoldRibbonCanvas
                 pointerRef={pointerRef}
+                cardRef={cardRef}
                 isDarkTheme={theme === "obsidian-bronze"}
               />
             </motion.div>

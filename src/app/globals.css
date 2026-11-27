@@ -101,13 +101,14 @@ html {
   scroll-behavior: smooth;
   background-color: var(--canvas);
   color: var(--ink);
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--canvas);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.4s cubic-bezier(0.22, 1, 0.36, 1);

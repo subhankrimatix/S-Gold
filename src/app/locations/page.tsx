@@ -29,11 +29,11 @@ function LocationsContent() {
         subtitle="Visit any of our convenient locations across Hyderabad, Tirupati, Warangal, and Karimnagar for a free, transparent valuation in a highly secure environment."
       />
 
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           {/* Search Bar */}
-          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-8 sm:flex-row sm:items-center">
-            <h2 className="font-serif text-3xl font-semibold text-ink">
+          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-center sm:pb-8">
+            <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
               Hyderabad Branches ({filtered.length})
             </h2>
             <div className="relative w-full sm:max-w-xs">
@@ -72,12 +72,12 @@ function LocationsContent() {
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
                     <a
                       href={`tel:${branch.phone.replace(/\s+/g, "")}`}
                       className="flex items-center gap-1.5 font-mono text-xs font-semibold text-ink hover:text-accent"
                     >
-                      <PhoneCall className="h-3.5 w-3.5 text-accent" />
+                      <PhoneCall className="h-3.5 w-3.5 shrink-0 text-accent" />
                       <span>{branch.phone}</span>
                     </a>
                     <button

@@ -8,6 +8,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 interface GoldRibbonCanvasProps {
   /** Normalized pointer coordinates in [-0.5, 0.5] */
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
+  /** Optional ref to the HTML card inside the stage for responsive 3D occlusion & framing */
+  cardRef?: React.RefObject<HTMLDivElement | null>;
   isDarkTheme?: boolean;
 }
 
@@ -125,6 +127,7 @@ function createCardOccluderGeometry(w: number, h: number, radius: number) {
 
 export function GoldRibbonCanvas({
   pointerRef,
+  cardRef,
   isDarkTheme = false,
 }: GoldRibbonCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -152,6 +155,9 @@ export function GoldRibbonCanvas({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = isDarkTheme ? 1.18 : 1.08;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -292,14 +298,58 @@ export function GoldRibbonCanvas({
       if (!container) return;
       const w = container.clientWidth || 580;
       const h = container.clientHeight || 430;
-      camera.aspect = w / h;
+      const aspect = Math.max(0.5, w / h);
+
+      camera.aspect = aspect;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+
+      // Fit full 3D orbit (ribbon, bullion, coins) cleanly inside narrow mobile viewports
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const tanHalf = Math.tan(vFov / 2);
+      const minWorldWidth = 8.4;
+      const minWorldHeight = 5.4;
+      const distForW = minWorldWidth / (2 * tanHalf * aspect);
+      const distForH = minWorldHeight / (2 * tanHalf);
+      camera.position.z = Math.max(9.6, distForW, distForH);
+
+      // Sync depth occluder & subtle ribbon framing with the actual DOM card dimensions
+      const cardEl = cardRef?.current;
+      if (cardEl) {
+        const containerRect = container.getBoundingClientRect();
+        const cardRect = cardEl.getBoundingClientRect();
+        if (containerRect.width > 0 && containerRect.height > 0) {
+          const worldH = 2 * camera.position.z * tanHalf;
+          const worldW = worldH * aspect;
+
+          const cwPx = cardEl.offsetWidth || cardRect.width;
+          const chPx = cardEl.offsetHeight || cardRect.height;
+          const cw = (cwPx / containerRect.width) * worldW;
+          const ch = (chPx / containerRect.height) * worldH;
+
+          const cardCenterX = cardRect.left + cardRect.width / 2;
+          const cardCenterY = cardRect.top + cardRect.height / 2;
+          const containerCenterX = containerRect.left + containerRect.width / 2;
+          const containerCenterY = containerRect.top + containerRect.height / 2;
+
+          const cx = ((cardCenterX - containerCenterX) / containerRect.width) * worldW;
+          const cy = -((cardCenterY - containerCenterY) / containerRect.height) * worldH;
+
+          occluderMesh.position.set(cx, cy, 0);
+          occluderMesh.scale.set(cw / 5.5, ch / 3.65, 1);
+
+          const yFit = Math.max(1, Math.min(1.22, (ch / 3.65) * 0.96));
+          ribbonMesh.scale.set(1, yFit, 1);
+        }
+      }
     };
     handleResize();
 
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
+    if (cardRef?.current) {
+      resizeObserver.observe(cardRef.current);
+    }
 
     let rafId = 0;
     const clock = new THREE.Clock();
@@ -370,13 +420,13 @@ export function GoldRibbonCanvas({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [pointerRef, isDarkTheme]);
+  }, [pointerRef, cardRef, isDarkTheme]);
 
   return (
     <div
       ref={mountRef}
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-6 z-20 sm:-inset-10"
+      className="pointer-events-none absolute -inset-4 z-20 sm:-inset-10"
     />
   );
 }

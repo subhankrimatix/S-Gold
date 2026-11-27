@@ -39,10 +39,10 @@ function SellGoldContent() {
         highlight="rate for your old gold."
         subtitle="Whether it's unused jewellery, broken ornaments, or gold coins, we evaluate your assets with precision using modern XRF technology and offer instant payout."
       >
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href="#calculator"
-            className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover"
+            className="btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover sm:w-auto"
           >
             <span>Check Valuation</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -50,7 +50,7 @@ function SellGoldContent() {
           <button
             type="button"
             onClick={() => openQuote("Sell Gold & Get Cash for Gold")}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3.5 text-xs font-semibold tracking-wider text-ink uppercase transition hover:border-accent hover:text-accent"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3.5 text-xs font-semibold tracking-wider text-ink uppercase transition hover:border-accent hover:text-accent sm:w-auto"
           >
             <span>Book Branch Visit</span>
           </button>
@@ -60,7 +60,7 @@ function SellGoldContent() {
       <GoldCalculatorSection onOpenQuote={(svc) => openQuote(svc)} />
 
       {/* 3-Step Process */}
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
@@ -188,7 +188,7 @@ function SellGoldContent() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-canvas py-20">
+      <section className="bg-canvas py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <h2 className="font-serif text-3xl font-semibold text-ink">
             Sell Gold FAQ
@@ -204,9 +204,9 @@ function SellGoldContent() {
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-4 text-left sm:p-6"
                   >
-                    <span className="font-serif text-xl font-semibold text-ink">
+                    <span className="font-serif text-lg font-semibold text-ink sm:text-xl">
                       {item.q}
                     </span>
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline">
@@ -225,7 +225,7 @@ function SellGoldContent() {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <p className="border-t border-hairline px-6 pt-4 pb-6 text-sm leading-relaxed text-ink-soft">
+                        <p className="border-t border-hairline px-4 pt-3 pb-5 text-sm leading-relaxed text-ink-soft sm:px-6 sm:pt-4 sm:pb-6">
                           {item.a}
                         </p>
                       </motion.div>

@@ -18,18 +18,18 @@ export function CityLocationView({ cityInfo }: { cityInfo: CityInfo }) {
         highlight="Get the Highest Price for Your Gold."
         subtitle="Instant Cash for Gold | Trusted Gold Buyers Near You | 100% Transparent Evaluation"
       >
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <button
             type="button"
             onClick={() => openQuote(`Free Valuation in ${cityInfo.city}`, cityInfo.city)}
-            className="btn-shimmer inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover"
+            className="btn-shimmer inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-accent-fg uppercase transition hover:bg-accent-hover sm:w-auto"
           >
             <span>Get Free Gold Valuation</span>
             <ArrowUpRight className="h-4 w-4" />
           </button>
           <a
             href={CONTACT_DETAILS.primaryTel}
-            className="inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3.5 text-xs font-semibold tracking-wider text-ink uppercase transition hover:border-accent hover:text-accent"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3.5 text-xs font-semibold tracking-wider text-ink uppercase transition hover:border-accent hover:text-accent sm:w-auto"
           >
             <PhoneCall className="h-4 w-4 text-accent" />
             <span>Call Now</span>
@@ -38,7 +38,7 @@ export function CityLocationView({ cityInfo }: { cityInfo: CityInfo }) {
       </PageHeroBanner>
 
       {/* Why Choose Us & Services */}
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-6">
@@ -77,11 +77,11 @@ export function CityLocationView({ cityInfo }: { cityInfo: CityInfo }) {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6">
-              <div className="rounded-3xl bg-surface-dark p-8 text-surface-dark-ink">
+              <div className="rounded-3xl bg-surface-dark p-6 text-surface-dark-ink sm:p-8">
                 <p className="font-mono text-xs tracking-wider text-gold-bright uppercase">
                   Our Gold Buying Services in {cityInfo.city}
                 </p>
-                <ul className="mt-5 space-y-3 text-base text-white">
+                <ul className="mt-5 space-y-3 text-sm text-white sm:text-base">
                   {[
                     "Old Gold Jewellery Buyers",
                     "Scrap Gold Buyers",
@@ -91,7 +91,7 @@ export function CityLocationView({ cityInfo }: { cityInfo: CityInfo }) {
                   ].map((svc) => (
                     <li
                       key={svc}
-                      className="flex items-center justify-between border-b border-white/10 pb-3"
+                      className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3"
                     >
                       <span>{svc}</span>
                       <span className="font-mono text-xs text-gold-bright">
@@ -164,7 +164,7 @@ export function CityLocationView({ cityInfo }: { cityInfo: CityInfo }) {
             <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
               {cityInfo.branches.map((b, i) => (
                 <Reveal key={b.title} delay={i * 0.08}>
-                  <div className="h-full rounded-3xl border border-hairline bg-surface p-8">
+                  <div className="h-full rounded-3xl border border-hairline bg-surface p-6 sm:p-8">
                     <h4 className="font-serif text-2xl font-semibold text-ink">
                       {b.title}
                     </h4>
@@ -179,7 +179,7 @@ export function CityLocationView({ cityInfo }: { cityInfo: CityInfo }) {
                       </p>
                       <p className="flex items-center gap-3">
                         <Mail className="h-4 w-4 shrink-0 text-accent" />
-                        <span>{CONTACT_DETAILS.email}</span>
+                        <span className="break-all">{CONTACT_DETAILS.email}</span>
                       </p>
                       <p className="flex items-center gap-3">
                         <Clock className="h-4 w-4 shrink-0 text-accent" />

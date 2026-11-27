@@ -13,10 +13,10 @@ interface SiteFooterProps {
 export function SiteFooter({ onOpenQuote }: SiteFooterProps) {
   return (
     <footer className="border-t border-hairline bg-surface-dark text-surface-dark-ink">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 md:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 sm:gap-10 sm:pb-14 md:grid-cols-12">
           {/* Approved Colour Logo matching Header Bar */}
-          <div className="md:col-span-4">
+          <div className="sm:col-span-2 md:col-span-4">
             <Link
               href="/"
               className="group inline-flex shrink-0 items-center gap-3"
@@ -130,7 +130,7 @@ export function SiteFooter({ onOpenQuote }: SiteFooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="sm:col-span-2 md:col-span-3">
             <p className="font-mono text-[11px] tracking-[0.18em] text-gold-bright uppercase">
               Contact
             </p>
@@ -152,7 +152,7 @@ export function SiteFooter({ onOpenQuote }: SiteFooterProps) {
                 <Mail className="h-4 w-4 shrink-0 text-gold-bright" />
                 <a
                   href={`mailto:${CONTACT_DETAILS.email}`}
-                  className="transition hover:text-white"
+                  className="break-all transition hover:text-white"
                 >
                   {CONTACT_DETAILS.email}
                 </a>

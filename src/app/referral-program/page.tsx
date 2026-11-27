@@ -26,9 +26,9 @@ function ReferralContent() {
         </button>
       </PageHeroBanner>
 
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
             {[
               {
                 Icon: Award,
@@ -47,7 +47,7 @@ function ReferralContent() {
               },
             ].map(({ Icon, title, body }, i) => (
               <Reveal key={title} delay={i * 0.08}>
-                <div className="h-full rounded-3xl border border-hairline bg-surface p-8">
+                <div className="h-full rounded-3xl border border-hairline bg-surface p-6 sm:p-8">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">
                     <Icon className="h-5 w-5" />
                   </span>

@@ -43,10 +43,10 @@ export function PageHeroBanner({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="bg-atelier-grid relative overflow-hidden border-b border-hairline pt-32 pb-20 sm:pt-40 sm:pb-24">
+    <section className="bg-atelier-grid relative overflow-hidden border-b border-hairline pt-26 pb-14 sm:pt-40 sm:pb-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-6%] h-[420px] w-[420px] rounded-full blur-3xl"
+        className="pointer-events-none absolute -top-24 right-[-6%] h-[280px] w-[280px] rounded-full blur-3xl sm:h-[420px] sm:w-[420px]"
         style={{
           background:
             "radial-gradient(circle, var(--glow-a) 0%, transparent 70%)",
@@ -54,7 +54,7 @@ export function PageHeroBanner({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 left-[-8%] h-[360px] w-[360px] rounded-full blur-3xl"
+        className="pointer-events-none absolute -bottom-28 left-[-8%] h-[240px] w-[240px] rounded-full blur-3xl sm:h-[360px] sm:w-[360px]"
         style={{
           background:
             "radial-gradient(circle, var(--glow-b) 0%, transparent 70%)",
@@ -66,10 +66,10 @@ export function PageHeroBanner({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: LUXURY_EASE }}
-          className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface px-4 py-1.5"
+          className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface px-3.5 py-1.5 sm:px-4"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-accent uppercase">
+          <span className="font-mono text-[10px] font-medium tracking-[0.18em] text-accent uppercase sm:text-[11px]">
             {kicker}
           </span>
         </motion.div>
@@ -78,7 +78,7 @@ export function PageHeroBanner({
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08, ease: LUXURY_EASE }}
-          className="mt-6 max-w-4xl font-serif text-4xl leading-[1.08] font-semibold tracking-tight text-ink sm:text-6xl"
+          className="mt-5 max-w-4xl font-serif text-3xl leading-[1.1] font-semibold tracking-tight text-ink sm:mt-6 sm:text-6xl"
         >
           {title}{" "}
           {highlight && <span className="italic text-accent">{highlight}</span>}
@@ -88,7 +88,7 @@ export function PageHeroBanner({
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.16, ease: LUXURY_EASE }}
-          className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg"
+          className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft sm:mt-5 sm:text-lg"
         >
           {subtitle}
         </motion.p>

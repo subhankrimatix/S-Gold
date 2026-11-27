@@ -52,8 +52,8 @@ function AboutContent() {
       </PageHeroBanner>
 
       {/* Mission & Animated Architectural Geometry */}
-      <section className="bg-canvas py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+      <section className="bg-canvas py-14 sm:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:gap-12 sm:px-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
               Our Mission
@@ -73,17 +73,17 @@ function AboutContent() {
               entire evaluation and payout process.
             </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:max-w-md">
-              <div className="rounded-2xl border border-hairline bg-surface p-5">
-                <p className="font-serif text-3xl font-semibold text-accent">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:max-w-md sm:gap-4">
+              <div className="rounded-2xl border border-hairline bg-surface p-4 sm:p-5">
+                <p className="font-serif text-2xl font-semibold text-accent sm:text-3xl">
                   XRF
                 </p>
                 <p className="mt-1 text-xs font-medium text-ink-muted">
                   Certified Testing
                 </p>
               </div>
-              <div className="rounded-2xl border border-hairline bg-surface p-5">
-                <p className="font-serif text-3xl font-semibold text-accent">
+              <div className="rounded-2xl border border-hairline bg-surface p-4 sm:p-5">
+                <p className="font-serif text-2xl font-semibold text-accent sm:text-3xl">
                   100%
                 </p>
                 <p className="mt-1 text-xs font-medium text-ink-muted">
@@ -95,7 +95,7 @@ function AboutContent() {
 
           {/* Pure Geometric Heritage Timeline Visual (zero images) */}
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="rounded-3xl bg-surface-dark p-8 text-surface-dark-ink shadow-xl">
+            <div className="rounded-3xl bg-surface-dark p-6 text-surface-dark-ink shadow-xl sm:p-8">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="font-mono text-xs tracking-widest text-gold-bright uppercase">
                   10+ Years Heritage
@@ -147,7 +147,7 @@ function AboutContent() {
       </section>
 
       {/* About FAQ */}
-      <section className="border-t border-hairline bg-canvas-alt py-20 sm:py-24">
+      <section className="border-t border-hairline bg-canvas-alt py-14 sm:py-24">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <Reveal>
             <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
@@ -169,9 +169,9 @@ function AboutContent() {
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-4 text-left sm:p-6"
                   >
-                    <span className="font-serif text-xl font-semibold text-ink">
+                    <span className="font-serif text-lg font-semibold text-ink sm:text-xl">
                       {item.q}
                     </span>
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline">
@@ -190,7 +190,7 @@ function AboutContent() {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <p className="border-t border-hairline px-6 pt-4 pb-6 text-sm leading-relaxed text-ink-soft">
+                        <p className="border-t border-hairline px-4 pt-3 pb-5 text-sm leading-relaxed text-ink-soft sm:px-6 sm:pt-4 sm:pb-6">
                           {item.a}
                         </p>
                       </motion.div>
